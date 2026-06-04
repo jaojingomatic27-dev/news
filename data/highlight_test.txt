@@ -1,0 +1,15 @@
+IN:  由于监管压力和看跌看涨情绪动摇，帕兰提尔 PLTR 股票再次暴跌
+OUT: 由于监管压力和看跌看涨情绪动摇，<span style="color:#c0c0c0;font-weight:600;">帕兰提尔</span> PLTR 股票再次暴跌
+
+IN:  Broadcom Q2: Undervalued After The Post-Earnings Selloff (Rating Downgrade)
+OUT: <span style="color:#cc0000;font-weight:600;">Broadcom</span> Q2: Undervalued After The Post-Earnings Selloff (Rating Downgrade)
+
+IN:  特斯拉 (TSLA) 和 NVIDIA (NVDA) 表现不佳
+OUT: <span style="color:#e82127;font-weight:600;">特斯拉</span> (TSLA) 和 <span style="color:#76b900;font-weight:600;">NVIDIA</span> (NVDA) 表现不佳
+
+IN:  博通 (AVGO) 盈利未达预期
+OUT: <span style="color:#cc0000;font-weight:600;">博通</span> (AVGO) 盈利未达预期
+
+IN:  人工智能增长期间博通 (AVGO) 盈利未达预期
+OUT: 人工智能增长期间<span style="color:#cc0000;font-weight:600;">博通</span> (AVGO) 盈利未达预期
+
