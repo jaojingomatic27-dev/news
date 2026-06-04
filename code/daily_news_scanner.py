@@ -738,6 +738,71 @@ def fetch_weather(city: str, city_cn: str) -> dict:
     except Exception as e:
         return {"city": city_cn, "temp_c": "?", "weather_desc": "?", "weather_code": "?", "humidity": "?", "wind_kmh": "?", "error": str(e)}
 
+# ══════════════════ VIX 恐慌指数 ══════════════════
+
+def fetch_vix() -> dict | None:
+    """获取 CBOE 波动率指数（VIX 恐慌指数）"""
+    try:
+        if yf is None:
+            return None
+        ticker = yf.Ticker("^VIX")
+        hist = ticker.history(period="2d")
+        if hist.empty:
+            return None
+        latest = hist.iloc[-1]
+        prev_close = hist.iloc[0]["Close"] if len(hist) > 1 else latest["Close"]
+        val = float(latest["Close"])
+        pv = float(prev_close)
+        return {
+            "value": round(val, 2),
+            "prev_close": round(pv, 2),
+            "change": round(val - pv, 2),
+            "change_pct": round((val - pv) / pv * 100, 2) if pv != 0 else 0.0,
+        }
+    except Exception:
+        return None
+
+
+def vix_interpretation(vix_value: float) -> dict:
+    """解读 VIX 恐慌指数所处位置"""
+    if vix_value <= 12:
+        return {
+            "zone": "极度平静",
+            "color": "#4caf50",
+            "desc": "市场安逸，波动极低，但需警惕过度自满。",
+        }
+    elif vix_value <= 20:
+        return {
+            "zone": "正常偏低",
+            "color": "#8bc34a",
+            "desc": "市场情绪稳定，波动处于历史均值下方，适合常规操作。",
+        }
+    elif vix_value <= 25:
+        return {
+            "zone": "中等波动",
+            "color": "#ff9800",
+            "desc": "不确定性上升，投资者开始关注风险，短线需谨慎。",
+        }
+    elif vix_value <= 30:
+        return {
+            "zone": "高波动",
+            "color": "#ff5722",
+            "desc": "恐慌情绪明显，波动加剧，注意仓位管理。",
+        }
+    elif vix_value <= 40:
+        return {
+            "zone": "恐慌",
+            "color": "#f44336",
+            "desc": "市场进入恐慌模式，大幅波动中往往孕育机会——别人恐惧时贪婪。",
+        }
+    else:
+        return {
+            "zone": "极度恐慌",
+            "color": "#b71c1c",
+            "desc": "市场陷入极端恐慌，类似 2008/2020 级危机。保持冷静，危机中常藏转机。",
+        }
+
+
 def weather_soup(weather_list: list[dict]) -> str:
     """根据天气生成心灵鸡汤"""
     # 综合判断：优先看天气代码
@@ -890,7 +955,27 @@ def generate_briefing(news_list: list[dict]) -> dict:
     }
 
 
-def generate_html_report(news_list: list[dict], weather: list[dict] = None, soup: str = "") -> str:
+def render_vix_html(vix: dict | None) -> str:
+    """渲染 VIX 恐慌指数 HTML"""
+    if not vix:
+        return ""
+    vi = vix_interpretation(vix["value"])
+    change_sign = "+" if vix["change"] >= 0 else ""
+    change_color = "#f44336" if vix["change"] >= 0 else "#4caf50"
+    arrow = "↑" if vix["change"] >= 0 else "↓"
+    return f"""
+        <div style="background:#1a1f2e;border-radius:8px;padding:10px 16px;margin-bottom:14px;text-align:center;">
+          <div style="display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;">
+            <span style="font-size:13px;color:#8b949e;">😨 恐慌指数</span>
+            <span style="font-size:20px;font-weight:bold;color:{vi['color']};">VIX {vix['value']:.2f}</span>
+            <span style="font-size:12px;color:{change_color};">{change_sign}{vix['change']:.2f} ({change_sign}{vix['change_pct']:.1f}%) {arrow}</span>
+            <span style="background:{vi['color']}22;color:{vi['color']};padding:2px 10px;border-radius:10px;font-size:12px;font-weight:bold;">{vi['zone']}</span>
+          </div>
+          <div style="color:#a0b0c0;font-size:11px;margin-top:4px;">{vi['desc']}</div>
+        </div>"""
+
+
+def generate_html_report(news_list: list[dict], weather: list[dict] = None, soup: str = "", vix: dict = None) -> str:
     """生成简报风格 HTML 邮件"""
     now = datetime.now(timezone.utc)
     bj_now = now.astimezone(timezone(timedelta(hours=8)))
@@ -1044,6 +1129,9 @@ def generate_html_report(news_list: list[dict], weather: list[dict] = None, soup
   <!-- 德国天气 + 鸡汤 -->
   {weather_html}
 
+  <!-- VIX 恐慌指数 -->
+  {render_vix_html(vix)}
+
   <!-- 概览数字 -->
   <div style="display:flex;justify-content:center;gap:14px;margin-bottom:18px;flex-wrap:wrap;">
     <div style="text-align:center;min-width:60px;">
@@ -1188,9 +1276,18 @@ def main():
     print("\n🌤️  获取德国天气...")
     weather, soup = get_germany_weather()
 
+    # 2.6. 获取 VIX 恐慌指数
+    print("\n😨 获取 VIX 恐慌指数...")
+    vix = fetch_vix()
+    if vix:
+        vi = vix_interpretation(vix["value"])
+        print(f"   VIX: {vix['value']:.2f} ({vix['change']:+.2f}) — {vi['zone']}")
+    else:
+        print("   VIX 获取失败，跳过")
+
     # 3. 生成报告
     print("\n📝 正在生成 HTML 报告...")
-    html = generate_html_report(news_list, weather=weather, soup=soup)
+    html = generate_html_report(news_list, weather=weather, soup=soup, vix=vix)
 
     # 4. 保存数据
     save_news_data(news_list)
