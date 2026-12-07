@@ -1,0 +1,33 @@
+{
+  "name": "Finanzen.net News to Local File (8 AM)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "hours", "hoursInterval": 8 }]
+        }
+      },
+      "name": "Daily at 8 AM",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "command": "python",
+        "cwd": "C:\\AI\\cc\\news\\code",
+        "execute": true,
+        "params": "fetch_finanzen_news.py"
+      },
+      "name": "Run Python Script",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [450, 300]
+    }
+  ],
+  "connections": {
+    "Daily at 8 AM": {
+      "main": [[{ "node": "Run Python Script", "type": "main", "index": 0 }]]
+    }
+  }
+}

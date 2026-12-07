@@ -1,5 +1,23 @@
 # 项目日志 — news
 
+## [2026-12-07 19:40] 归档 finanzen.net 财经新闻抓取工具
+
+- **输入命令**: "C:\AI 这个文件夹里的文件 finanzen_workflow.json finanzen_news_.txt 和fetch_finanzen_news.py 是做什么用的 把它们放到相应的项目文件夹中"
+- **PROJECT_INDEX 变更**: `code/` 新增 `fetch_finanzen_news.py`、`finanzen_workflow.json`；`data/` 新增 `finanzen_news_*.txt`
+- **关键发现**:
+  1. 三个文件原位于 `C:\AI`，属于 finanzen.net RSS 财经新闻抓取工具
+  2. `fetch_finanzen_news.py` 原硬编码输出到 `C:\AI`，已改为输出到项目 `data/` 目录
+  3. 时间获取改为 `datetime.now().astimezone()`，遵循德国本地时间规则
+  4. n8n 工作流已随 Docker 卸载而失效，工作流文件仅作配置留档
+- **生成/修改的文件**:
+  | 文件 | 说明 |
+  |------|------|
+  | `code/fetch_finanzen_news.py` | 从 `C:\AI` 移入；输出路径改为 `data/`，时间改用本地时区 |
+  | `code/finanzen_workflow.json` | 从 `C:\AI` 移入；cwd 更新为新脚本目录 |
+  | `data/finanzen_news_.txt` | 空文件，移入 `data/`（gitignore 不提交） |
+  | `PROJECT_INDEX.md` | 新增上述文件条目 |
+  | `PROJECT_LOG.md` | 本条目 |
+
 ## [2026-06-05 02:28] VIX 恐慌指数集成
 
 - **输入命令**: "在邮件开头加上恐慌指数 并说明 当时恐慌指数在什么位置"

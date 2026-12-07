@@ -8,6 +8,8 @@ GitHub: https://github.com/jaojingomatic27-dev/news
 |------|------|
 | `daily_news_scanner.py` | 核心脚本：三源搜索 + 情感分析 + 中英翻译 + 简报邮件 |
 | `setup_scheduled_task.ps1` | Windows 定时任务注册脚本 |
+| `fetch_finanzen_news.py` | finanzen.net RSS 财经新闻抓取，生成德文摘要到 `data/` |
+| `finanzen_workflow.json` | n8n 工作流：每日执行抓取脚本（n8n 已卸载，仅留档） |
 
 ## data/ (不提交)
 
@@ -17,6 +19,7 @@ GitHub: https://github.com/jaojingomatic27-dev/news
 | `translation_cache.json` | 英→中翻译缓存（持久化，避免重复翻译） |
 | `report_YYYYMMDD_HHMM.html` | HTML 邮件报告快照 |
 | `briefing_preview.html` | 最新简报预览 |
+| `finanzen_news_YYYYMMDD_HHMM.txt` | finanzen.net 新闻抓取输出 |
 
 ## image/
 
