@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-本文件补充 `C:\AI\cc\CLAUDE.md` 全局规则。
+本文件补充 `C:\AI\knowledge-base\CLAUDE.md` 全局规则。
 
 ## 项目用途
 
@@ -50,9 +50,9 @@ Windows Task Scheduler: `NewsPreMarketScanner`，每日 20:30 (周一至周五)�
 
 注册（需管理员）:
 ```powershell
-C:\AI\cc\news\code\setup_scheduled_task.ps1
+C:\AI\knowledge-base\news\code\setup_scheduled_task.ps1
 # 或自定义时间:
-C:\AI\cc\news\code\setup_scheduled_task.ps1 -Time "21:30"
+C:\AI\knowledge-base\news\code\setup_scheduled_task.ps1 -Time "21:30"
 ```
 
 ## 覆盖标的

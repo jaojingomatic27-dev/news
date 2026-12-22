@@ -1,5 +1,20 @@
 # 项目日志 — news
 
+## [2026-12-22 19:22] 项目迁移后路径更新
+
+- **输入命令**: "把所有知识库相关内容整合到一个项目 项目文件夹C:\AI\knowledge-base 其他地方存的文件和文件夹都删除 GitHub上同样"
+- **PROJECT_INDEX 变更**: 无
+- **关键发现**:
+  1. 随 knowledge-base 根目录从 `C:\AI\cc` 迁至 `C:\AI\knowledge-base`
+  2. `daily_news_scanner.py` 的 PROJECT_ROOT、CLAUDE.md、financial_products.txt 中的路径已更新
+  3. GitHub 远端仓库保持不变（jaojingomatic27-dev/news）
+- **生成/修改的文件**:
+  | 文件 | 说明 |
+  |------|------|
+  | `code/daily_news_scanner.py` | PROJECT_ROOT 改为 `C:\AI\knowledge-base\news` |
+  | `CLAUDE.md`、`financial_products.txt` | 路径引用更新 |
+  | `PROJECT_LOG.md` | 本条目 |
+
 ## [2026-12-07 19:40] 归档 finanzen.net 财经新闻抓取工具
 
 - **输入命令**: "C:\AI 这个文件夹里的文件 finanzen_workflow.json finanzen_news_.txt 和fetch_finanzen_news.py 是做什么用的 把它们放到相应的项目文件夹中"

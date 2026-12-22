@@ -59,7 +59,7 @@ except ImportError:
     print("[WARN] deep-translator not installed; translation disabled")
 
 # ── 路径配置 ──────────────────────────────────────────────────
-PROJECT_ROOT = Path(r"C:\AI\cc\news")
+PROJECT_ROOT = Path(r"C:\AI\knowledge-base\news")
 # 确保工作目录正确（Task Scheduler 环境下必要）
 os.chdir(str(PROJECT_ROOT))
 CODE_DIR = PROJECT_ROOT / "code"
